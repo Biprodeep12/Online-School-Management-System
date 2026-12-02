@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSMS — Online School Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header with Direct Role Switching -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">OS</div>
+          <div>
+            <div class="brand-title">OSMS Portal</div>
+            <div class="brand-subtitle">Online School Management System · 2026–2027</div>
+          </div>
+        </div>
+
+        <div class="role-switcher-wrap" role="tablist" aria-label="Role Switcher">
+          <span class="role-label">Demo Role:</span>
+          <div class="role-switcher" id="roleSwitcher">
+            <button type="button" class="role-tab active" data-role="admin">
+              <span class="role-dot admin"></span> Admin
+            </button>
+            <button type="button" class="role-tab" data-role="teacher">
+              <span class="role-dot teacher"></span> Teacher
+            </button>
+            <button type="button" class="role-tab" data-role="student">
+              <span class="role-dot student"></span> Student
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="actorSelectorContainer" class="actor-selector hidden"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn" title="Restore initial sample dataset">
+            Reset Demo Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Module Navigation Tabs -->
+      <nav class="module-nav" id="moduleNav" aria-label="Module Navigation"></nav>
+    </header>
+
+    <!-- Role Context Banner -->
+    <div class="context-bar" id="contextBar"></div>
+
+    <!-- Main Content Workspace -->
+    <main class="main-content" id="mainContent">
+      <div class="loading-state">Loading OSMS dashboard...</div>
+    </main>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Dialog</h3>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/grading.js"></script>
+  <script src="/js/views/overview.js"></script>
+  <script src="/js/views/students.js"></script>
+  <script src="/js/views/teachers.js"></script>
+  <script src="/js/views/attendance.js"></script>
+  <script src="/js/views/gradebook.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

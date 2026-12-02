@@ -1,0 +1,24 @@
+{
+  "name": "osms-prototype",
+  "version": "1.0.0",
+  "description": "Online School Management System (OSMS) Full-Stack Web Prototype with Node.js, Express, and SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/api.test.js"
+  },
+  "keywords": [
+    "school-management-system",
+    "osms",
+    "express",
+    "sqlite",
+    "crud"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  }
+}
