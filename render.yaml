@@ -1,0 +1,30 @@
+# Render Blueprint for the Online School Management System (OSMS).
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repository.
+services:
+  - type: web
+    name: osms
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: NODE_ENV
+        value: production
+      # SQLite file written by sql.js. On the free plan the filesystem is
+      # ephemeral, so data resets to the seeded demo on every deploy/restart.
+      # For persistence, switch to a paid plan, uncomment the disk below and
+      # point this at the mount path (e.g. /var/data/osms.sqlite).
+      - key: OSMS_DB_PATH
+        value: data/osms.sqlite
+    # disk:
+    #   name: osms-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

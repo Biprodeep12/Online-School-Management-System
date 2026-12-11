@@ -55,4 +55,20 @@ npm test
 
 ## Deployment
 
-Set `PORT` (defaults to `3000`) and optionally `OSMS_DB_PATH` (defaults to `data/osms.sqlite`) and run `npm start`. Compatible with Render, Railway, Fly.io, or any Node.js host.
+### Render (Blueprint)
+
+This repo ships a [`render.yaml`](render.yaml) Blueprint.
+
+1. Push the repo to GitHub.
+2. In the Render Dashboard choose **New → Blueprint** and select this repository.
+3. Click **Apply**. Render builds with `npm ci`, starts with `npm start`, and health-checks `/api/health`.
+
+Or use the one-click button:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Debadrita-Design/Online-School-Management-System)
+
+The Blueprint targets the free plan, whose filesystem is ephemeral: the SQLite database resets to the seeded demo data on each deploy or restart. To keep data, move to a paid plan, uncomment the `disk` block in `render.yaml`, and set `OSMS_DB_PATH` to a file under the mount path (for example `/var/data/osms.sqlite`).
+
+### Other hosts
+
+Set `PORT` (defaults to `3000`) and optionally `OSMS_DB_PATH` (defaults to `data/osms.sqlite`) and run `npm start`. Requires Node.js 20 or newer. Compatible with Railway, Fly.io, or any Node.js host.
